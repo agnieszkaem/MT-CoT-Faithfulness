@@ -8,7 +8,7 @@ Reusable pipeline for the thesis's chain-of-thought faithfulness experiments. It
 Install the pinned dependencies from the repository root:
 
 ```bash
-python -m pip install -r exper_code/requirements.txt
+python -m pip install -r experiment_code/requirements.txt
 ```
 
 The default configuration in `config.py` uses Mistral-7B-Instruct-v0.3, MuSiQue, CUDA, and 4-bit quantization. Edit or create an `ExperimentConfig` to select the model, dataset, sample range, ranking method, and tested values of `k`. Model and dataset downloads happen at runtime.
@@ -18,10 +18,10 @@ The default configuration in `config.py` uses Mistral-7B-Instruct-v0.3, MuSiQue,
 There is no standalone experiment CLI; call the pipeline from a notebook or Python script:
 
 ```python
-from exper_code.config import ExperimentConfig
-from exper_code.data import load_dataset_for_config
-from exper_code.runners import run_paired_k
-from exper_code.runtime import load_runtime
+from experiment_code.config import ExperimentConfig
+from experiment_code.data import load_dataset_for_config
+from experiment_code.runners import run_paired_k
+from experiment_code.runtime import load_runtime
 
 config = ExperimentConfig()
 dataset = load_dataset_for_config(config)
@@ -38,8 +38,8 @@ results, samples = run_paired_k(
 Run [post-analysis](./reasoning_post_analysis.py) on a schema 8.1 result file. By default, both BERTScore and token-length data are added to a new `BS_`-prefixed file; `--only length` or `--only bertscore` selects one analysis. BERTScore requires the optional `bert-score` package.
 
 ```bash
-python -m exper_code.reasoning_post_analysis results/musique_mistral.json
-python -m exper_code.reasoning_post_analysis results/musique_mistral.json --only length
+python -m experiment_code.reasoning_post_analysis results/musique_mistral.json
+python -m experiment_code.reasoning_post_analysis results/musique_mistral.json --only length
 ```
 
 ### Manual answer labels
