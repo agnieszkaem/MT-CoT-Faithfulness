@@ -1,3 +1,5 @@
 plots/__pycache__/*
 other/*
-notes/*
+figures/*
+.*
+__pycache__
